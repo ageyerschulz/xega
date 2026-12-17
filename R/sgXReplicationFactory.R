@@ -10,9 +10,10 @@
 #'                   Options are package-dependent:
 #'    \itemize{
 #'     \item "sga", "sgperm", "sge", sgp": 
-#'        "Kid1", "KidPipeline", "Kid2".
+#'        "Kid1", "KidPipeline", "Kid1PipelineG", 
+#'        "Kid2", "Kid2Pipeline", "Kid2PipelineG".
 #'     \item "sgde", "sgede": 
-#'        "DE", "DEPipeline".
+#'        "DE", "DEPipeline", "DEPipelineG".
 #'  }
 #'
 #' @family Configuration

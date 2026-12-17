@@ -218,7 +218,14 @@ Version 0.9.1.3 (2026-11-17)
 
 - xegaAnyTimeResult() Add pid to filename to allow multiple observers.
 
-Version 0.9.1.3 (2026-11-22)
+Version 0.9.1.4 (2026-12-12)
 
-- xegaReRun() Consistent treatment of complex arguments.
+- xegaReRun() Rewritten with do.call and manipulation of named lists
+              for allowing configurations.
 - xegaRun()   Option cores gets default 0 instead of NA.
+- xegaRun()   Options selection,  mateselection, SelMigrant, SelReplace
+              extended.
+- xegaRun()   New option mpiJobs added.
+- xegaPreConfiguration() Returns the configuration of some xega algorithms.
+
+

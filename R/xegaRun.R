@@ -355,6 +355,10 @@
 #' \item The best (worst) k genes (configured by \code{"TopK"}.
 #'       \code{k} is configured by \code{topK}. 
 #'       Useful for convex functions and for gene migration. 
+#' \item A random choice from the 
+#'       best (worst) k genes (configured by \code{"RndTopK"}.
+#'       \code{k} is configured by \code{topK}. 
+#'       Useful for convex functions and for gene migration. 
 #' }
 #'
 #' If \code{selectionContinuation=TRUE}, then selection functions are computed exactly once 
@@ -1411,6 +1415,7 @@
 #' \item Tournament selection: "Duel" (fastest), "Tournament", "STournament",  
 #' \item Rank selection: "LRSelective" (fastest), "LRTSR".
 #' \item Best k genes: "TopK".
+#' \item Random genes from the best k genes: "RndTopK".
 #' }
 #'                    Argument of function factory 
 #'                    \code{SelectGeneFactory} in package \code{xegaSelectGene}.
@@ -1723,6 +1728,9 @@
 #'                      The functions of this list must be bound with the functions of package Rmpi 
 #'                      if MPI should be used for parallelization.
 #' 
+#' @param mpiJobs       Number of mpi jobs available. Default: 0. 
+#'                      The maximum is the number of mpi jobs started 
+#'                      minus 1.
 #' @param Send          Message send method. Default: \code{"rds"}.
 #'
 #' Avalailable methods: 
@@ -2112,6 +2120,7 @@ xegaRun<-function(
            AdaptLimit="Slowest",     # Adapt generation limit to slowest process.
     MigrationStrategy="Pessimist",    # "Optimist" | "Pessimist"
             RmpiFNS="Unused",        # list with rmpi functions for send/receive pair
+            mpiJobs=0,               # Number of mpiJobs. 
             Send="rds",              # Method of message send.
            Receive="rds",            # Method of message receive.         
            collectResult="rds",      # Method for result collection.
@@ -2161,6 +2170,12 @@ if ((executionModel=="MultiCore") ||
 { if (parallelly::supportsMulticore()==FALSE) 
      {stop("Execution model MultiCore not supported")} 
 if (cores==0)  {cores<-parallelly::availableCores()} }
+
+if (executionModel=="mpi") 
+{
+mpijobs<-mpiJobs
+if (mpiJobs==0) {mpijobs<-cores}
+}
 
 ### Tentative code!
 if 
@@ -2304,6 +2319,7 @@ CommunicationTopology=xegaMigration::xegaCommunicationTopologyFactory(method=Com
 adaptGenerationLimit=xegaMigration::xegaAdaptGenerationLimitFactory(method=AdaptLimit),
 migrationStrategy=xegaSelectGene::parm(force(("Pessimist"==MigrationStrategy))),
 RmpiFNS=RmpiFNS,
+mpiJobs=xegaSelectGene::parm(mpijobs), 
 Send=xegaMigration::xegaSendFactory(method=Send),
 Receive=xegaMigration::xegaReceiveFactory(method=Receive),
 collectResult=xegaMigration::xegaCollectFactory(method=collectResult),
